@@ -29,3 +29,6 @@ jobs:
           github-site-site-deploy-name: ${{ secrets.GH_SITE_DEPLOY_NAME }}
           github-site-site-deploy-username: ${{ secrets.GH_SITE_DEPLOY_USERNAME }}
           github-site-site-deploy-password: ${{ secrets.GH_SITE_DEPLOY_PAT }}
+          # Enable nodejs-proxy profile of central Maven settings
+          maven-additional-args: |
+            -Dwcmio.nodejs-proxy=true

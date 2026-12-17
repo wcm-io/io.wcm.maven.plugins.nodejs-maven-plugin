@@ -46,4 +46,7 @@ jobs:
           sonar-run-on-java-version: 21
           github-token: ${{ secrets.GITHUB_TOKEN }}
           # Output error details when maven invoker IT fails
-          maven-additional-args: -D"invoker.streamLogsOnFailures=true"
+          # Enable nodejs-proxy profile of central Maven settings
+          maven-additional-args: |
+            -Dinvoker.streamLogsOnFailures=true
+            -Dwcmio.nodejs-proxy=true
