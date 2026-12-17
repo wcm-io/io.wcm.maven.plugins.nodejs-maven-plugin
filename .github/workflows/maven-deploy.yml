@@ -16,10 +16,13 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    env:
+      # Enable nodejs-proxy profile of central Maven settings (inherited by nested Maven builds as well)
+      WCMIO_NODEJS_PROXY: true
 
     steps:
       - name: Maven Deploy with Site
-        uses: wcm-io-devops/github-action-maven-deploy-site@v1
+        uses: wcm-io-devops/github-action-maven-deploy-site@v2
         with:
           java-version: 21
           maven-executable: ./mvnw
